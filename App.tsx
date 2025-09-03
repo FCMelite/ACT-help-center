@@ -15,9 +15,12 @@ import TopArticles from './components/TopArticles';
 import TagView from './components/TagView';
 
 type View = 'user' | 'admin';
+type Theme = 'light' | 'dark';
+
 const LOCAL_STORAGE_KEY = 'altcoinTraderHelpCenterData';
 const CHAT_LOGS_STORAGE_KEY = 'altcoinTraderHelpCenterChatLogs';
 const ADMIN_SEARCH_HISTORY_KEY = 'altcoinTraderHelpCenterAdminSearchHistory';
+const THEME_STORAGE_KEY = 'altcoinTraderHelpCenterTheme';
 
 
 const App: React.FC = () => {
@@ -32,6 +35,27 @@ const App: React.FC = () => {
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
   const [view, setView] = useState<View>('user');
   const [showBackToTop, setShowBackToTop] = useState<boolean>(false);
+  const [theme, setTheme] = useState<Theme>('light');
+
+  // Effect to initialize theme from localStorage or system preference
+  useEffect(() => {
+    const storedTheme = localStorage.getItem(THEME_STORAGE_KEY) as Theme | null;
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const initialTheme = storedTheme || (systemPrefersDark ? 'dark' : 'light');
+    setTheme(initialTheme);
+  }, []);
+
+  // Effect to apply theme class to root element and save to localStorage
+  useEffect(() => {
+    const root = window.document.documentElement;
+    root.classList.remove('light', 'dark');
+    root.classList.add(theme);
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  }, [theme]);
+  
+  const handleThemeToggle = () => {
+    setTheme(theme === 'light' ? 'dark' : 'light');
+  };
 
   // Effect for initializing data from localStorage or dummy data
   useEffect(() => {
@@ -436,8 +460,8 @@ const App: React.FC = () => {
   const renderUserView = () => (
     <>
       <section className="text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">How can we help?</h1>
-        <p className="text-lg text-slate-400 mb-8 max-w-2xl mx-auto">
+        <h1 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4">How can we help?</h1>
+        <p className="text-lg text-slate-600 dark:text-slate-400 mb-8 max-w-2xl mx-auto">
           Find answers to your questions about trading, security, deposits, and more.
         </p>
         <SearchBar 
@@ -483,7 +507,7 @@ const App: React.FC = () => {
           </div>
           {searchQuery && filteredCategories?.length === 0 && (
               <div className="text-center py-16">
-                  <p className="text-slate-400 text-xl">No results found for "{searchQuery}"</p>
+                  <p className="text-slate-500 dark:text-slate-400 text-xl">No results found for "{searchQuery}"</p>
               </div>
           )}
         </section>
@@ -500,15 +524,20 @@ const App: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen bg-slate-900 text-slate-200 flex flex-col font-sans">
-      <Header onAdminClick={() => setView(view === 'user' ? 'admin' : 'user')} currentView={view} />
+    <div className="min-h-screen bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 flex flex-col font-sans">
+      <Header 
+        onAdminClick={() => setView(view === 'user' ? 'admin' : 'user')} 
+        currentView={view} 
+        theme={theme}
+        onThemeToggle={handleThemeToggle}
+      />
       <main className="flex-grow container mx-auto px-4 py-8 sm:py-12 md:py-16">
 
         {isLoading && <div className="flex justify-center items-center py-16"><LoadingSpinner /></div>}
 
         {error && (
-          <div className="text-center py-8 my-4 bg-red-900/20 border border-red-500 rounded-lg">
-            <p className="text-red-400">{error}</p>
+          <div className="text-center py-8 my-4 bg-red-100 dark:bg-red-900/20 border border-red-300 dark:border-red-500 rounded-lg">
+            <p className="text-red-700 dark:text-red-400">{error}</p>
           </div>
         )}
 

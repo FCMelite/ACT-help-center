@@ -135,10 +135,10 @@ ${context}`;
   return (
     <>
       <div className={`fixed bottom-24 right-8 z-50 transition-all duration-300 ease-in-out ${isOpen ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none'}`}>
-        <div className="w-[calc(100vw-4rem)] max-w-md h-[70vh] max-h-[600px] bg-slate-800/80 backdrop-blur-md rounded-xl shadow-2xl flex flex-col border border-slate-700">
-            <header className="flex items-center justify-between p-4 border-b border-slate-700 flex-shrink-0">
-                <h3 className="text-lg font-bold text-white">AI Assistant</h3>
-                <button onClick={() => setIsOpen(false)} aria-label="Close chat" className="text-slate-400 hover:text-white transition-colors">
+        <div className="w-[calc(100vw-4rem)] max-w-md h-[70vh] max-h-[600px] bg-white/80 dark:bg-slate-800/80 backdrop-blur-md rounded-xl shadow-2xl flex flex-col border border-slate-200 dark:border-slate-700">
+            <header className="flex items-center justify-between p-4 border-b border-slate-200 dark:border-slate-700 flex-shrink-0">
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white">AI Assistant</h3>
+                <button onClick={() => setIsOpen(false)} aria-label="Close chat" className="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
                 </button>
             </header>
@@ -146,7 +146,7 @@ ${context}`;
                 {messages.map((msg, i) => <ChatBubble key={i} message={msg} />)}
                 {isLoading && (
                     <div className="flex justify-start">
-                        <div className="px-4 py-2 rounded-2xl bg-slate-700 text-slate-200 rounded-bl-none">
+                        <div className="px-4 py-2 rounded-2xl bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-bl-none">
                            <div className="flex items-center space-x-2">
                             <span className="h-2 w-2 bg-slate-400 rounded-full animate-bounce [animation-delay:-0.3s]"></span>
                             <span className="h-2 w-2 bg-slate-400 rounded-full animate-bounce [animation-delay:-0.15s]"></span>
@@ -155,17 +155,17 @@ ${context}`;
                         </div>
                     </div>
                 )}
-                {error && <div className="text-center text-red-400 text-sm">{error}</div>}
+                {error && <div className="text-center text-red-500 dark:text-red-400 text-sm">{error}</div>}
                  <div ref={messagesEndRef} />
             </main>
-            <footer className="p-4 border-t border-slate-700 flex-shrink-0">
+            <footer className="p-4 border-t border-slate-200 dark:border-slate-700 flex-shrink-0">
                 <form onSubmit={handleSendMessage} className="flex items-center space-x-2">
                     <input 
                         type="text" 
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
                         placeholder="Ask a question..."
-                        className="flex-1 w-full px-4 py-2 bg-slate-900 border border-slate-600 rounded-full text-white placeholder-slate-400 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 focus:outline-none transition"
+                        className="flex-1 w-full px-4 py-2 bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-full text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 focus:outline-none transition"
                         disabled={isLoading || !chatSession}
                     />
                     <button type="submit" aria-label="Send message" className="bg-cyan-600 hover:bg-cyan-700 text-white rounded-full p-3 transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled={isLoading || !input.trim() || !chatSession}>
@@ -179,7 +179,7 @@ ${context}`;
       <button 
         onClick={() => setIsOpen(!isOpen)}
         aria-label={isOpen ? 'Close chat' : 'Open chat'}
-        className="fixed bottom-8 right-8 bg-cyan-600 hover:bg-cyan-700 text-white rounded-full p-4 shadow-lg transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900 focus:ring-cyan-500 z-50"
+        className="fixed bottom-8 right-8 bg-cyan-600 hover:bg-cyan-700 text-white rounded-full p-4 shadow-lg transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white dark:ring-offset-slate-900 focus:ring-cyan-500 z-50"
         >
         {isOpen ? (
             <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
